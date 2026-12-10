@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/subtle"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -84,8 +85,16 @@ func main() {
 		log.Fatal(err)
 	}
 	port := ln.Addr().(*net.TCPAddr).Port
+	// 2026-12-10 S20: bounded reads so a stuck local client cannot hold connections forever.
+	srv := &http.Server{
+		Handler:           mux,
+		ReadHeaderTimeout: 10 * time.Second,
+		ReadTimeout:       30 * time.Second,
+		WriteTimeout:      5 * time.Minute,
+		IdleTimeout:       2 * time.Minute,
+	}
 	go func() {
-		if err := http.Serve(ln, mux); err != nil {
+		if err := srv.Serve(ln); err != nil {
 			log.Fatal(err)
 		}
 	}()
@@ -108,11 +117,9 @@ func exitWhenParentGone() {
 
 func withAuth(token string, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		// 2026-12-10 S20: header only (the plugin never used the ?token= fallback), constant-time compare.
 		got := strings.TrimSpace(r.Header.Get("X-Neko-Token"))
-		if got == "" {
-			got = strings.TrimSpace(r.URL.Query().Get("token"))
-		}
-		if got != token {
+		if subtle.ConstantTimeCompare([]byte(got), []byte(token)) != 1 {
 			writeJSON(w, 401, envelope{OK: false, Error: "unauthorized"})
 			return
 		}
