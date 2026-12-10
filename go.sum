@@ -1,0 +1,4 @@
+github.com/guohuiyuan/music-lib v1.1.1-0.20260814153305-59dd7753bbc8 h1:rQq7vvnwT1B5eRzgGQyy4NHHYmMp7MWJruooZz75B9w=
+github.com/guohuiyuan/music-lib v1.1.1-0.20260814153305-59dd7753bbc8/go.mod h1:iIFU9eHsTWF8Ovp36EL8MPxV9uw2N6BUNaZt/FQwAls=
+golang.org/x/text v0.14.0 h1:ScX5w1eTa3QqT8oi6+ziP7dTV1S2+ALU0bI+0zXKWiQ=
+golang.org/x/text v0.14.0/go.mod h1:18ZOQIKpY8NJVqYksKHtTdi31H5itFRjB5/qKTNYzSU=

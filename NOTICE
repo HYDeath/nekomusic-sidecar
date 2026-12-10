@@ -1,0 +1,8 @@
+This directory is a separate AGPL-3.0 program. It links
+github.com/guohuiyuan/music-lib and must ship with LICENSE.
+
+NekoVideoPlugin does not compile music-lib into the JVM. The plugin extracts
+the matching binary, binds it to 127.0.0.1, and talks HTTP with X-Neko-Token
+plus a per-request X-Music-Cookie. Player login never writes admin cookies.
+
+Source of this sidecar is published at https://github.com/HYDeath/nekomusic-sidecar
