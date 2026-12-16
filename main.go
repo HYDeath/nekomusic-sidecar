@@ -1242,6 +1242,8 @@ func userPlaylistFunc(source, cookie string) func(int, int) ([]model.Playlist, e
 	}
 }
 
+// Bilibili has no QR login here: NekoVideo's one Bilibili login is the plugin's own (BilibiliPassport),
+// shared by the video and the music pages (2026-12-15 login-dedup).
 func qrCreateFunc(source string) func() (*model.QRLoginSession, error) {
 	switch source {
 	case "netease":
@@ -1252,8 +1254,6 @@ func qrCreateFunc(source string) func() (*model.QRLoginSession, error) {
 		return qq.CreateWXQRLogin
 	case "kugou":
 		return kugou.CreateQRLogin
-	case "bilibili":
-		return bilibili.CreateQRLogin
 	default:
 		return nil
 	}
@@ -1269,8 +1269,6 @@ func qrCheckFunc(source string) func(string) (*model.QRLoginResult, error) {
 		return qq.CheckWXQRLogin
 	case "kugou":
 		return kugou.CheckQRLogin
-	case "bilibili":
-		return bilibili.CheckQRLogin
 	default:
 		return nil
 	}
